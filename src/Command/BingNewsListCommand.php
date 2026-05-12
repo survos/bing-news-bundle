@@ -12,7 +12,7 @@ use Symfony\Component\Console\Helper\Table;
 use Symfony\Component\Console\Style\SymfonyStyle;
 
 #[AsCommand('bing-news:list', 'list bing-news sources and articles (various endpoints)')]
-final class BingNewsListCommand extends Command
+final class BingNewsListCommand
 {
 
     public function __construct(
@@ -20,7 +20,6 @@ final class BingNewsListCommand extends Command
         private EventDispatcherInterface $eventDispatcher,
     )
     {
-        parent::__construct();
     }
 
     public function __invoke(
@@ -60,7 +59,7 @@ final class BingNewsListCommand extends Command
             $event = $this->eventDispatcher->dispatch(new RowEvent(type: RowEvent::POST_LOAD));
             $table->render();
         }
-        return self::SUCCESS;
+        return Command::SUCCESS;
 
     }
 
