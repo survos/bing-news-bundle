@@ -6,7 +6,7 @@ namespace Survos\BingNewsBundle\Event;
 use BingNewsSearch\Structs\News;
 use Symfony\Contracts\EventDispatcher\Event;
 
-class RowEvent extends Event
+final class RowEvent extends Event
 {
 
     public const string PRE_ITERATE='pre_load';

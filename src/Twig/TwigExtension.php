@@ -1,12 +1,14 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Survos\BingNewsBundle\Twig;
 
 use Twig\Extension\AbstractExtension;
 use Twig\TwigFilter;
 use Twig\TwigFunction;
 
-class TwigExtension extends AbstractExtension
+final class TwigExtension extends AbstractExtension
 {
     public function __construct(
     )

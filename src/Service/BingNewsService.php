@@ -10,19 +10,12 @@ use BingNewsSearch\Client;
 use BingNewsSearch\Enum\Category;
 use BingNewsSearch\Enum\Language;
 use BingNewsSearch\Enum\SafeSearch;
-use BingNewsSearch\Enum\SortBy;
 use BingNewsSearch\Requests\Request;
-use BingNewsSearch\Requests\Search\Get;
 use BingNewsSearch\Structs\NewsAnswer;
-use GuzzleHttp\RequestOptions;
-use Psr\Log\LoggerInterface;
-use Symfony\Component\Cache\CacheItem;
-use Symfony\Component\String\Slugger\AsciiSlugger;
-use Symfony\Component\String\Slugger\SluggerInterface;
 use Symfony\Contracts\Cache\CacheInterface;
 use Symfony\Contracts\Cache\ItemInterface;
 
-class BingNewsService
+final class BingNewsService
 {
 
     public function __construct(

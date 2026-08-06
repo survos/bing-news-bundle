@@ -1,19 +1,18 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Survos\BingNewsBundle\Controller;
 
-use BingNewsSearch\Structs\NewsAnswer;
 use Survos\BingNewsBundle\Form\SearchFormType;
 use Survos\BingNewsBundle\Service\BingNewsService;
-use Symfony\Bridge\Twig\Attribute\Template;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
-use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\MapQueryParameter;
 use Symfony\Component\Routing\Attribute\Route;
 
-class BingNewsController extends AbstractController
+final class BingNewsController extends AbstractController
 {
     public function __construct(
         private BingNewsService $bingNewsService,
@@ -33,9 +32,8 @@ class BingNewsController extends AbstractController
 //    #[Template('@SurvosBingNews/search.html.twig')]
     public function search(
         Request $request,
-        #[Autowire('%kernel.project_dir%/')] string $projectDir,
         #[MapQueryParameter] ?string $q=null
-    ): Response|array
+    ): Response
     {
         $defaults  = [
             'q' => $q

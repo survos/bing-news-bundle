@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Survos\BingNewsBundle\Command;
 
 use Psr\EventDispatcher\EventDispatcherInterface;

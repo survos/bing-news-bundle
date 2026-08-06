@@ -1,33 +1,37 @@
 <?php
 
+declare(strict_types=1);
+
 /** generated from /home/tac/g/survos/survos/vendor/survos/maker-bundle/templates/skeleton/bundle/src/Bundle.tpl.php */
 
 namespace Survos\BingNewsBundle;
 
-use Survos\BingNewsBundle\Command\BingNewsListCommand;
 use Survos\BingNewsBundle\Controller\BingNewsController;
 use Survos\BingNewsBundle\Form\SearchFormType;
 use Survos\BingNewsBundle\Service\BingNewsService;
 use Survos\BingNewsBundle\Twig\TwigExtension;
+use Survos\Kit\AbstractSurvosBundle;
+use Survos\Kit\SurvosKitBundle;
 use Survos\SimpleDatatables\SurvosSimpleDatatablesBundle;
-use Symfony\Component\Config\Definition\Builder\ArrayNodeDefinition;
 use Symfony\Component\Config\Definition\Configurator\DefinitionConfigurator;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
-use Symfony\Component\DependencyInjection\ContainerInterface;
 use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
 use Symfony\Component\DependencyInjection\Reference;
-use Symfony\Component\HttpKernel\Bundle\AbstractBundle;
+use Symfony\Component\DependencyInjection\Kernel\RequiredBundle;
 use Symfony\Component\Routing\Loader\Configurator\RoutingConfigurator;
 
-class SurvosBingNewsBundle extends AbstractBundle
+#[RequiredBundle(SurvosKitBundle::class)]
+// Symfony\Component\HttpKernel\Bundle\Bundle <-- Flex auto-registration marker (see Survos\Kit\AbstractSurvosBundle)
+final class SurvosBingNewsBundle extends AbstractSurvosBundle
 {
     public function configureRoutes(RoutingConfigurator $routes): void
     {
-        $routes->import(dirname(__DIR__) . '/src/Controller/', 'attribute');
+        $routes->import($this->bundleRootPath() . '/src/Controller/', 'attribute');
     }
 
     public function loadExtension(array $config, ContainerConfigurator $container, ContainerBuilder $builder): void
     {
+        parent::loadExtension($config, $container, $builder);
         // get all bundles https://symfony.com/doc/current/bundles/prepend_extension.html
         $bundles = $builder->getParameter('kernel.bundles');
         $hasSimpleDatatables = in_array(SurvosSimpleDatatablesBundle::class, array_values($bundles));
@@ -47,18 +51,15 @@ class SurvosBingNewsBundle extends AbstractBundle
             ->setPublic(true)
             ->setAutowired(true);
 
+        $builder->autowire(TwigExtension::class)
+            ->setAutoconfigured(true);
+
         $builder->autowire(BingNewsController::class)
             ->setArgument('$simpleDatatablesInstalled', $hasSimpleDatatables)
             ->addTag('container.service_subscriber')
             ->addTag('controller.service_arguments')
         ;
 
-        foreach ([BingNewsListCommand::class] as $commandName) {
-            $builder->autowire($commandName)
-                ->setAutoconfigured(true)
-                ->addTag('console.command')
-            ;
-        }
     }
 
     public function configure(DefinitionConfigurator $definition): void
