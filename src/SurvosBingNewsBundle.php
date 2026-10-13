@@ -15,9 +15,9 @@ use Survos\Kit\SurvosKitBundle;
 use Survos\SimpleDatatables\SurvosSimpleDatatablesBundle;
 use Symfony\Component\Config\Definition\Configurator\DefinitionConfigurator;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
+use Symfony\Component\DependencyInjection\Kernel\RequiredBundle;
 use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
 use Symfony\Component\DependencyInjection\Reference;
-use Symfony\Component\DependencyInjection\Kernel\RequiredBundle;
 use Symfony\Component\Routing\Loader\Configurator\RoutingConfigurator;
 
 #[RequiredBundle(SurvosKitBundle::class)]
@@ -26,7 +26,7 @@ final class SurvosBingNewsBundle extends AbstractSurvosBundle
 {
     public function configureRoutes(RoutingConfigurator $routes): void
     {
-        $routes->import($this->bundleRootPath() . '/src/Controller/', 'attribute');
+        $routes->import($this->bundleRootPath().'/src/Controller/', 'attribute');
     }
 
     public function loadExtension(array $config, ContainerConfigurator $container, ContainerBuilder $builder): void
@@ -59,7 +59,6 @@ final class SurvosBingNewsBundle extends AbstractSurvosBundle
             ->addTag('container.service_subscriber')
             ->addTag('controller.service_arguments')
         ;
-
     }
 
     public function configure(DefinitionConfigurator $definition): void
@@ -72,7 +71,5 @@ final class SurvosBingNewsBundle extends AbstractSurvosBundle
                 ->integerNode('cache_timeout')->defaultValue(3600)->end()
 //                ->scalarNode('region')->defaultValue(null)->end()
             ->end();
-
     }
-
 }

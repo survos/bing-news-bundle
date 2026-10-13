@@ -16,24 +16,20 @@ use Symfony\Component\Console\Style\SymfonyStyle;
 #[AsCommand('bing-news:list', 'list bing-news sources and articles (various endpoints)')]
 final class BingNewsListCommand
 {
-
     public function __construct(
         private readonly BingNewsService $bingNewsService,
         private EventDispatcherInterface $eventDispatcher,
-    )
-    {
+    ) {
     }
 
     public function __invoke(
         SymfonyStyle $io,
         #[Option(description: 'filter by top')] bool $top = false,
-        #[Option(description: 'search string')] ?string $q=null,
-        #[Option(description: 'category')] ?string $category=null,
-        #[Option(description: '2-letter language code')] string $locale='en',
+        #[Option(description: 'search string')] ?string $q = null,
+        #[Option(description: 'category')] ?string $category = null,
+        #[Option(description: '2-letter language code')] string $locale = 'en',
         #[Option(description: 'max to return')] int $limit = 100,
-
-    ): int
-    {
+    ): int {
         if ($q) {
             $news = $this->bingNewsService->searchByKeyword($q, $limit);
 
@@ -61,11 +57,7 @@ final class BingNewsListCommand
             $event = $this->eventDispatcher->dispatch(new RowEvent(type: RowEvent::POST_LOAD));
             $table->render();
         }
+
         return Command::SUCCESS;
-
     }
-
-
-
-
 }
