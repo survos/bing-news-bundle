@@ -11,23 +11,21 @@ use Survos\BingNewsBundle\Form\SearchFormType;
 use Survos\BingNewsBundle\Service\BingNewsService;
 use Survos\BingNewsBundle\Twig\TwigExtension;
 use Survos\Kit\AbstractSurvosBundle;
+use Survos\Kit\Routing\ConfigurableRoutesInterface;
 use Survos\Kit\SurvosKitBundle;
+use Survos\Kit\Traits\HasConfigurableRoutes;
 use Survos\SimpleDatatables\SurvosSimpleDatatablesBundle;
 use Symfony\Component\Config\Definition\Configurator\DefinitionConfigurator;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Kernel\RequiredBundle;
 use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
 use Symfony\Component\DependencyInjection\Reference;
-use Symfony\Component\Routing\Loader\Configurator\RoutingConfigurator;
 
 #[RequiredBundle(SurvosKitBundle::class)]
 // Symfony\Component\HttpKernel\Bundle\Bundle <-- Flex auto-registration marker (see Survos\Kit\AbstractSurvosBundle)
-final class SurvosBingNewsBundle extends AbstractSurvosBundle
+final class SurvosBingNewsBundle extends AbstractSurvosBundle implements ConfigurableRoutesInterface
 {
-    public function configureRoutes(RoutingConfigurator $routes): void
-    {
-        $routes->import($this->bundleRootPath().'/src/Controller/', 'attribute');
-    }
+    use HasConfigurableRoutes;
 
     public function loadExtension(array $config, ContainerConfigurator $container, ContainerBuilder $builder): void
     {
@@ -63,6 +61,7 @@ final class SurvosBingNewsBundle extends AbstractSurvosBundle
 
     public function configure(DefinitionConfigurator $definition): void
     {
+        $this->addRouteOptions($definition->rootNode()->children(), '/bing-news');
         $rootNode = $definition->rootNode();
         $rootNode
             ->children()
